@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AlumaCraft – Windows, Doors & More</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1A3A6B;
+    --blue-mid: #1E4DB7;
+    --blue-light: #2563EB;
+    --silver: #C8D6E5;
+    --silver-light: #EAF0F8;
+    --white: #FFFFFF;
+    --dark: #0D1B2A;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --gold: #D4A843;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 68px;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--blue-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 500;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--blue-light);
+    color: var(--white) !important;
+    padding: .45rem 1.2rem;
+    border-radius: 4px;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--blue-mid) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0D1B2A 0%, #1A3A6B 55%, #1E4DB7 100%);
+    display: flex; align-items: center;
+    padding: 100px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* diagonal shape */
+  .hero::after {
+    content: '';
+    position: absolute; right: -80px; top: 0; bottom: 0;
+    width: 45%;
+    background: rgba(255,255,255,0.04);
+    transform: skewX(-8deg);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 580px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--silver);
+    font-size: .78rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 1.2rem;
+    animation: fadeUp .7s .15s ease both;
+  }
+  .hero h1 em { color: var(--blue-light); font-style: normal; }
+  .hero p {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .7s .45s ease both;
+  }
+  .btn-primary {
+    background: var(--blue-light);
+    color: var(--white);
+    padding: .85rem 2rem;
+    border: none; border-radius: 4px;
+    font-family: 'Barlow', sans-serif;
+    font-size: .95rem; font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-mid); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: .85rem 2rem;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    font-family: 'Barlow', sans-serif;
+    font-size: .95rem; font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    animation: fadeUp .7s .6s ease both;
+  }
+  .stat-item { color: var(--white); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; letter-spacing: 1px;
+    color: var(--blue-light);
+    display: block;
+  }
+  .stat-label { font-size: .78rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── PRODUCTS ── */
+  .section { padding: 100px 6vw; }
+  .section-label {
+    font-size: .78rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue-light);
+    margin-bottom: .7rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: var(--dark);
+    letter-spacing: .5px;
+    margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,107,0.15); }
+
+  .product-img {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    background: var(--silver-light);
+  }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .product-card:hover .product-img img { transform: scale(1.05); }
+
+  .product-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--blue-light);
+    color: var(--white);
+    font-size: .7rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: .25rem .65rem;
+    border-radius: 2px;
+  }
+
+  /* Placeholder color blocks for product images */
+  .img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: .5rem;
+  }
+  .img-placeholder svg { opacity: .35; }
+  .img-placeholder span { font-size: .8rem; color: #94a3b8; font-weight: 500; }
+
+  .product-body { padding: 1.2rem 1.4rem 1.4rem; }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--dark);
+    margin-bottom: .4rem;
+  }
+  .product-desc { font-size: .85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .product-link {
+    font-size: .82rem; font-weight: 700; letter-spacing: .5px;
+    color: var(--blue-light); text-decoration: none;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: .3rem;
+    transition: gap .2s;
+  }
+  .product-link:hover { gap: .6rem; }
+
+  /* ── WHY US ── */
+  .why-section {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1A3A6B 100%);
+    padding: 100px 6vw;
+    position: relative; overflow: hidden;
+  }
+  .why-section::before {
+    content: '';
+    position: absolute; left: -100px; top: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .why-left .section-title { color: var(--white); }
+  .why-left .section-subtitle { color: rgba(255,255,255,0.6); max-width: 420px; }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .feature-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1.4rem;
+    transition: background .2s;
+  }
+  .feature-item:hover { background: rgba(255,255,255,0.1); }
+  .feature-icon {
+    width: 42px; height: 42px;
+    background: var(--blue-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+  .feature-title { font-weight: 700; color: var(--white); font-size: .95rem; margin-bottom: .3rem; }
+  .feature-desc { font-size: .82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 12px;
+  }
+  .gallery-item {
+    background: var(--silver-light);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-item:first-child {
+    grid-row: span 2;
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,27,42,.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+    display: flex; align-items: flex-end;
+    padding: 1.2rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span { color: var(--white); font-size: .85rem; font-weight: 600; }
+
+  /* ── SAMPLE REQUEST FORM ── */
+  .form-section { background: var(--silver-light); padding: 100px 6vw; }
+  .form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .form-info .section-title { color: var(--dark); }
+  .form-info p { color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: .8rem;
+    font-size: .9rem; color: var(--text-muted);
+  }
+  .contact-item strong { color: var(--dark); }
+  .contact-icon {
+    width: 38px; height: 38px;
+    background: var(--blue-light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .sample-form {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 30px rgba(26,58,107,0.1);
+  }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem; letter-spacing: .5px;
+    color: var(--dark); margin-bottom: .3rem;
+  }
+  .form-subtitle { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.8rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: .8rem; font-weight: 700; color: var(--dark); letter-spacing: .3px; text-transform: uppercase; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 6px;
+    padding: .7rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: .9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+    background: var(--white);
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--blue-light); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .checkbox-group { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.2rem; }
+  .checkbox-label {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .88rem; color: var(--text-muted); cursor: pointer;
+  }
+  .checkbox-label input { width: 16px; height: 16px; accent-color: var(--blue-light); }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--blue-light);
+    color: var(--white);
+    padding: 1rem;
+    border: none; border-radius: 6px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .submit-btn:hover { background: var(--blue-mid); transform: translateY(-2px); }
+
+  /* success message */
+  .success-msg {
+    display: none;
+    background: #dcfce7; border: 1px solid #86efac;
+    color: #166534; border-radius: 6px;
+    padding: 1rem 1.2rem;
+    font-size: .9rem; font-weight: 600;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 6vw 30px;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: .85rem; line-height: 1.7; }
+  .footer-col h4 {
+    color: var(--white); font-size: .82rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .8rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .why-grid, .form-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .why-features { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Alumin<span>Craft</span></div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">Why Us</a></li>
+    <li><a href="#sample" class="nav-cta">Request Sample</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/></svg>
+      Premium Aluminum Fabrication
+    </div>
+    <h1>Windows, <em>Doors</em><br>&amp; More</h1>
+    <p>A perfect solution to your house improvement needs. From elegant glass railings to custom aluminum doors — we craft quality that lasts.</p>
+    <div class="hero-btns">
+      <a href="#sample" class="btn-primary">Request a Sample →</a>
+      <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Projects Done</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Our Products &amp; Services</h2>
+  <p class="section-subtitle">We specialize in high-quality aluminum fabrication and installation for residential and commercial properties.</p>
+
+  <div class="products-grid">
+
+    <!-- Aluminum Doors -->
+    <div class="product-card">
+      <div class="product-img" style="background:#dbeafe;">
+        <div class="img-placeholder">
+         <<img src="8.jpg" alt="">
+          <span>Aluminum Doors</span>
+        </div>
+        <span class="product-tag">Doors</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Aluminum Doors</div>
+        <div class="product-desc">Sliding, swing, and folding doors. Durable, weather-resistant and elegantly designed for any home or office.</div>
+        <a href="#sample" class="product-link">Request Sample →</a>
+      </div>
+    </div>
+
+    <!-- Windows -->
+    <div class="product-card">
+      <div class="product-img" style="background:#e0f2fe;">
+        <div class="img-placeholder">
+        <img src="6.jpg" alt="">
+          <span>Windows</span>
+        </div>
+        <span class="product-tag">Windows</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Aluminum Windows</div>
+        <div class="product-desc">Casement, awning, and louvre windows. Energy-efficient frames with sleek profiles for modern homes.</div>
+        <a href="#sample" class="product-link">Request Sample →</a>
+      </div>
+    </div>
+
+    <!-- Glass Railings -->
+    <div class="product-card">
+      <div class="product-img" style="background:#f0f9ff;">
+        <div class="img-placeholder">
+         <img src="4.jpg" alt=""
+          <span>Glass Railings</span>
+        </div>
+        <span class="product-tag">Railings</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Glass Railings</div>
+        <div class="product-desc">Frameless and semi-framed glass railings for balconies, staircases, and terraces. Modern, safe, and stunning.</div>
+        <a href="#sample" class="product-link">Request Sample →</a>
+      </div>
+    </div>
+
+<!-- Staircase Railings -->
+    <div class="product-card">
+      <div class="product-img" style="background:#eff6ff;">
+        <div class="img-placeholder">
+        <img src="2.jpg" alt=""
+          <span>Staircase Railings</span>
+        </div>
+        <span class="product-tag">Staircases</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Staircase Railings</div>
+        <div class="product-desc">Custom staircase balustrades with glass and aluminum. Transforms your interior staircase into a showpiece.</div>
+        <a href="#sample" class="product-link">Request Sample →</a>
+      </div>
+    </div>
+
+    <!-- Shower Screens -->
+    <div class="product-card">
+      <div class="product-img" style="background:#e8f4fd;">
+        <div class="img-placeholder">
+          <img src="12.jpg" alt=""
+          <span>Shower Screens</span>
+        </div>
+        <span class="product-tag">Bathroom</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Shower Screens</div>
+        <div class="product-desc">Frameless and framed shower enclosures with tempered glass. Clean, minimal and easy to maintain.</div>
+        <a href="#sample" class="product-link">Request Sample →</a>
+      </div>
+    </div>
+
+    <!-- Partitions -->
+    <div class="product-card">
+      <div class="product-img" style="background:#f1f5f9;">
+        <div class="img-placeholder">
+          <img src="10.jpg" alt=""
+          <span>Partitions</span>
+        </div>
+        <span class="product-tag">Office</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Aluminum Partitions</div>
+        <div class="product-desc">Office and home partitions with aluminum frames and glass panels. Flexible, professional spaces made simple.</div>
+        <a href="#sample" class="product-link">Request Sample →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-label" style="color:#60a5fa;">Why Choose Us</div>
+      <h2 class="section-title">Built Different.<br>Built to Last.</h2>
+      <p class="section-subtitle">Every product is custom-fabricated with precision, using only premium-grade aluminum and tempered glass materials.</p>
+    </div>
+    <div class="why-features">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Fast Turnaround</div>
+        <div class="feature-desc">Quick fabrication and delivery for all project sizes.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Premium Quality</div>
+        <div class="feature-desc">Grade A aluminum with tempered safety glass on all products.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📐</div>
+        <div class="feature-title">Custom Sizing</div>
+        <div class="feature-desc">Every order is made-to-measure for a perfect fit.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔧</div>
+        <div class="feature-title">Full Installation</div>
+        <div class="feature-desc">Professional installation team included with every order.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="section-label">Our Work</div>
+  <h2 class="section-title">Recent Projects</h2>
+  <p class="section-subtitle">A glimpse of the quality and craftsmanship we deliver on every project.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="img-placeholder" style="height:100%; background: linear-gradient(135deg,#dbeafe,#bfdbfe);">
+       
+        <span style="color:#1A3A6B; font-weight:600;"><img src="2.jpg" alt=""></span>
+      </div>
+      <div class="gallery-overlay"><span>Aluminum Door Installation</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg,#e0f2fe,#bae6fd);">
+
+        <span style="color:#1A3A6B; font-weight:600;"><img src="1.jpg" alt=""></span>
+      </div>
+      <div class="gallery-overlay"><span>Glass Railing – Balcony</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg,#f0f9ff,#e0f2fe);">
+       
+        <span style="color:#1A3A6B; font-weight:600;"><img src="3.jpg" alt=""></span>
+      </div>
+      <div class="gallery-overlay"><span>Staircase Railing</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+        
+        <span style="color:#1A3A6B; font-weight:600;"><img src="6.jpg" alt=""></span>
+      </div>
+      <div class="gallery-overlay"><span>Shower Screen</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg,#e8f4fd,#d1e9fa);">
+       
+        <span style="color:#1A3A6B; font-weight:600;"><img src="4.jpg" alt=""></span>
+      </div>
+      <div class="gallery-overlay"><span>Aluminum Windows</span></div>
+    </div>
+  </div>
+  <p style="margin-top:1.5rem; font-size:.85rem; color:#94a3b8; font-style:italic;">📸 </p>
+</section>
+
+<!-- SAMPLE REQUEST FORM -->
+<section class="form-section" id="sample">
+  <div class="form-wrap">
+    <div class="form-info">
+      <div class="section-label">Get Started</div>
+      <h2 class="section-title">Request a Free Sample</h2>
+      <p>Interested in our products? Fill in the form and we'll get back to you with samples, pricing, and availability — absolutely free.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Call / WhatsApp</strong><br>+234 000 000 0000</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><strong>Email</strong><br>info@alumacraft.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong>Location</strong><br>Lagos / Abuja / Nationwide Delivery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-form">
+      <div class="form-title">Sample Request Form</div>
+      <div class="form-subtitle">We'll respond within 24 hours — no commitment required.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fname" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" id="phone" placeholder="+234 000 0000" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Project Type *</label>
+        <select id="project">
+          <option value="">— Select project type —</option>
+          <option>New Home Build</option>
+          <option>Home Renovation</option>
+          <option>Commercial / Office</option>
+          <option>Apartment / Flat</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Products Interested In</label>
+      </div>
+      <div class="checkbox-group">
+        <label class="checkbox-label"><input type="checkbox" /> Aluminum Doors</label>
+        <label class="checkbox-label"><input type="checkbox" /> Aluminum Windows</label>
+        <label class="checkbox-label"><input type="checkbox" /> Glass Railings</label>
+        <label class="checkbox-label"><input type="checkbox" /> Staircase Railings</label>
+        <label class="checkbox-label"><input type="checkbox" /> Shower Screens</label>
+        <label class="checkbox-label"><input type="checkbox" /> Partitions</label>
+      </div>
+
+      <div class="form-group">
+        <label>Additional Details</label>
+        <textarea id="details" placeholder="Tell us about your project — size, colour preference, timeline..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Send Request →</button>
+      <div class="success-msg" id="successMsg">✅ Request sent! We'll contact you within 24 hours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Aluma<span>Craft</span></div>
+      <p>A perfect solution to your house improvement needs. Premium aluminum doors, windows, glass railings and more.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Aluminum Doors</a></li>
+        <li><a href="#products">Windows</a></li>
+        <li><a href="#products">Glass Railings</a></li>
+        <li><a href="#products">Staircase Railings</a></li>
+        <li><a href="#products">Shower Screens</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Our Work</a></li>
+        <li><a href="#sample">Request Sample</a></li>
+        <li><a href="#sample">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AlumaCraft. All rights reserved.</span>
+    <span>Built with precision ⚡</span>
+  </div>
+</footer>
+
+<script>
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const project = document.getElementById('project').value;
+
+    if (!name || !phone || !project) {
+      alert('Please fill in your name, phone number, and project type.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.submit-btn').disabled = true;
+    document.querySelector('.submit-btn').textContent = 'Request Sent ✓';
+    document.querySelector('.submit-btn').style.background = '#22c55e';
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .feature-item, .gallery-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
